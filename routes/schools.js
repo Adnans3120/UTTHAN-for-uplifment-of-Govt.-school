@@ -4,6 +4,11 @@ const School =require("../models/schools.js");
 const wrapAsync =require("../utils/wrapAsync");
 const passport =require("passport");
 const {saveRedirectUrl} =require("../middleware.js")
+
+/*main route */
+router.get("/", (req, res) => {
+  res.render("listings/main");
+});
 /* =======================
    AUTH ROUTES
 ======================= */

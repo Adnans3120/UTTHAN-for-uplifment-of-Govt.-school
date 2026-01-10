@@ -130,10 +130,6 @@ app.use("/" , schoolRoutes);
    BASIC ROUTES
 ======================= */
 
-app.get('/', (req, res) => {
-  res.render('listings/main');
-});
-
 app.get("/student/videos", (req, res) => {
   res.render("student/videos");
 });
