@@ -68,6 +68,7 @@ app.use(session({
     expires :Date.now() + 7*24*60*60 * 1000, //in miliseconds
     maxAge : 7*24*60*60 * 1000,
     httpOnly :true,
+    secure: process.env.NODE_ENV === "production"
   }
 }));
 
@@ -155,5 +156,5 @@ app.use((err, req, res, next) => {
    SERVER
 ======================= */
 app.listen(port, () => {
-  console.log(`App listening at http://localhost:${port}/index`);
+  console.log(`App listening at ${port}`);
 });
