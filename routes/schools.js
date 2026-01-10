@@ -53,7 +53,7 @@ router.post('/signup', async (req,res) =>{
             next(err);
         }
         req.flash("success", "registeration successful👍");
-        res.redirect("/index");
+        res.redirect("/");
     })
     
     } catch(err){
