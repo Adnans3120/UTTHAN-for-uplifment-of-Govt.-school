@@ -1,0 +1,70 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="container">
+<form action="/signup" method="POST" class="needs-validation" novalidate>
+  <div class="card register-card shadow">
+    <div class="card-body p-4">
+      <h3 class="text-center fw-bold mb-4">School Registration</h3>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Principal Name</label>
+          <input type="text" name="school[principalName]" class="form-control" required>
+          <div class="invalid-feedback">Principal name is required.</div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">School Name</label>
+          <input type="text" name="school[schoolName]" class="form-control" required>
+          <div class="invalid-feedback">School name is required.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">School Email</label>
+        <input type="email" name="school[schoolEmail]" class="form-control" required>
+        <div class="invalid-feedback">Please enter a valid email.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Contact Number</label>
+        <input type="tel" name="school[contactNumber]" class="form-control" required>
+        <div class="invalid-feedback">Contact number is required.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">School Address</label>
+        <textarea name="school[schoolAddress]" class="form-control" rows="2" required></textarea>
+        <div class="invalid-feedback">School address is required.</div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" minlength="6" required>
+          <div class="invalid-feedback">
+            Password must be at least 6 characters.
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" name="confirmPassword" class="form-control" required>
+          <div class="invalid-feedback">Please confirm your password.</div>
+        </div>
+      </div>
+
+      <div class="d-grid mb-3">
+        <button class="btn btn-utthan col " type="submit">
+          Register School
+        </button>
+      </div>
+
+      <p class="text-center mb-0">
+        Already registered?
+        <a class=" route text-decoration-none text-dark" href="/login"> Login</a> Here
+      </p>
+    </div>
+  </div>
+</form>
+</div>

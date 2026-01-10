@@ -1,0 +1,7 @@
+[
+  {
+    "key": "ctrl+!",
+    "command": "editor.emmet.action.expandAbbreviation",
+    "when": "editorTextFocus && !editorReadonly"
+  }
+]

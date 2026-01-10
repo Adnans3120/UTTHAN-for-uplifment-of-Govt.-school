@@ -1,0 +1,155 @@
+<% layout('/layouts/boilerplate') %>
+
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-body">
+
+      <h3 class="fw-bold mb-4">Edit Requirement</h3>
+
+      <form 
+        action="/requirements/<%= requirement._id %>?_method=PUT" 
+        method="POST"
+        class="needs-validation"
+        novalidate
+      >
+
+        <!-- Title -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Title</label>
+          <input
+            type="text"
+            name="requirement[title]"
+            class="form-control"
+            value="<%= requirement.title %>"
+            required
+          >
+        </div>
+
+        <!-- Category -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Category</label>
+          <select
+            name="requirement[category]"
+            class="form-select"
+            required
+          >
+            <option value="">Select category</option>
+
+            <option value="books"
+              <%= requirement.category === 'books' ? 'selected' : '' %>>
+              Books & Study Materials
+            </option>
+
+            <option value="furniture"
+              <%= requirement.category === 'furniture' ? 'selected' : '' %>>
+              Furniture
+            </option>
+
+            <option value="laboratory_equipment"
+              <%= requirement.category === 'laboratory_equipment' ? 'selected' : '' %>>
+              Laboratory Equipment
+            </option>
+
+            <option value="sports_equipment"
+              <%= requirement.category === 'sports_equipment' ? 'selected' : '' %>>
+              Sports Equipment
+            </option>
+
+            <option value="technology"
+              <%= requirement.category === 'technology' ? 'selected' : '' %>>
+              Technology / Computers
+            </option>
+
+            <option value="teaching_support"
+              <%= requirement.category === 'teaching_support' ? 'selected' : '' %>>
+              Teaching Support
+            </option>
+
+            <option value="other"
+              <%= requirement.category === 'other' ? 'selected' : '' %>>
+              Other
+            </option>
+          </select>
+        </div>
+
+        <!-- Quantity -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Quantity</label>
+          <input
+            type="number"
+            name="requirement[quantity]"
+            class="form-control"
+            min="1"
+            value="<%= requirement.quantity %>"
+            required
+          >
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Status</label>
+          <select
+            name="requirement[status]"
+            class="form-select"
+            required
+          >
+            <option value="pending"
+              <%= requirement.status === 'pending' ? 'selected' : '' %>>
+              Pending
+            </option>
+
+            <option value="immediate"
+              <%= requirement.status === 'immediate' ? 'selected' : '' %>>
+              Immediate
+            </option>
+
+            <option value="medium"
+              <%= requirement.status === 'medium' ? 'selected' : '' %>>
+              Medium
+            </option>
+
+            <option value="low"
+              <%= requirement.status === 'low' ? 'selected' : '' %>>
+              Low
+            </option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea
+            name="requirement[description]"
+            class="form-control"
+            rows="4"
+            required
+          ><%= requirement.description %></textarea>
+        </div>
+
+        <!-- Expected Date -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Expected Date</label>
+          <input
+            type="date"
+            name="requirement[expectedDate]"
+            class="form-control"
+            value="<%= requirement.expectedDate?.toISOString().split('T')[0] %>"
+          >
+        </div>
+
+        <!-- Buttons -->
+        <div class="row mt-4">
+          <div class="col-10"></div>
+
+          <div class="col-2 d-grid">
+            <button class="btn btn-royal-green">
+              Update
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

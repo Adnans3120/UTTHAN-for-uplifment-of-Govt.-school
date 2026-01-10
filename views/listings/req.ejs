@@ -1,0 +1,221 @@
+<% layout('/layouts/boilerplate') %>
+<script>
+    const mapToken= "<%= process.env.MAP_TOKEN %>";
+    const coordinates= <%- JSON.stringify(requirement.location.coordinates) %> ;
+</script>
+<div class="container mt-4">
+  <div class="card shadow w-100">
+    <div class="card-body">
+
+      <!-- ================= REQUIREMENT DETAILS ================= -->
+
+      <h3 class="card-title fw-bold mb-2">
+        <%= requirement.title %>
+      </h3>
+
+      <p class="text-muted mb-3">
+        Status:
+        <span class="badge bg-secondary text-uppercase">
+          <%= requirement.status %>
+        </span>
+      </p>
+
+      <p class="card-text mb-4">
+        <%= requirement.description %>
+      </p>
+
+      <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item">
+          <strong>Expected By:</strong>
+          <%= new Date(requirement.expectedDate).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+          }) %>
+        </li>
+
+        <li class="list-group-item">
+          <strong>Posted On:</strong>
+          <%= new Date(requirement.createdAt).toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }) %>
+        </li>
+      </ul>
+
+      <!-- Action Buttons -->
+     <% if (currUser && requirement.owner && currUser._id.equals(requirement.owner._id)) { %>
+        <div class="row g-2 mb-4">
+          <div class="col-2">
+            <a
+              href="/requirements/<%= requirement._id %>/edit"
+              class="btn btn-outline-dark w-100">
+              Edit
+            </a>
+          </div>
+
+          <div class="col-2">
+            <form
+              action="/requirements/<%= requirement._id %>?_method=DELETE"
+              method="POST">
+              <button
+                type="submit"
+                class="btn btn-outline-danger w-100">
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+    <%}%>
+
+      <!-- ================= SCHOOL DETAILS ================= -->
+
+      <% if (requirement.owner) { %>
+        <div class="card mb-4 border-0 shadow-sm">
+          <div class="card-body">
+
+            <h5 class="fw-bold mb-3">School Details</h5>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <strong>School Name:</strong><br>
+                <span class="text-muted">
+                  <%= requirement.owner.schoolName %>
+                </span>
+              </div>
+
+              <div class="col-md-6">
+                <strong>Principal Name:</strong><br>
+                <span class="text-muted">
+                  <%= requirement.owner.principalName %>
+                </span>
+              </div>
+
+              <div class="col-md-6">
+                <strong>Email:</strong><br>
+                <span class="text-muted">
+                  <%= requirement.owner.schoolEmail %>
+                </span>
+              </div>
+
+              <div class="col-md-6">
+                <strong>Contact Number:</strong><br>
+                <span class="text-muted">
+                  <%= requirement.owner.contactNumber %>
+                </span>
+              </div>
+
+              <div class="col-12">
+                <strong>Address:</strong><br>
+                <span class="text-muted">
+                  <%= requirement.owner.schoolAddress %>
+                </span>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      <% } %>
+
+      <!-- ================= COMMENTS SECTION ================= -->
+
+      
+
+      <h5 class="fw-bold mb-3 d-flex align-items-center">
+        Comments
+        <span class="badge bg-secondary ms-2">
+          <%= requirement.comments.length %>
+        </span>
+      </h5>
+
+      <!-- Add Comment Form -->
+      <% if (currUser) { %>
+        <form
+          action="/requirements/<%= requirement._id %>/comments"
+          method="POST"
+          class="needs-validation mb-4"
+          novalidate>
+
+          <div class="mb-3">
+            <textarea
+              name="comment[comment]"
+              class="form-control"
+              rows="3"
+              placeholder="Write your comment..."
+              required></textarea>
+            <div class="invalid-feedback">
+              Please write some comment 😊
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-utthan">
+            Post Comment
+          </button>
+        </form>
+      <% } else { %>
+        <p class="text-muted">
+          Please <b> <a class=" route text-decoration-none text-dark" href="/login">login</a> </b> to add a comment.
+        </p>
+      <% } %>
+
+      <!-- Comments List -->
+      <div class="list-group">
+  <% for (let comment of requirement.comments) { %>
+    <div class="list-group-item mb-2">
+
+      <!-- Comment text -->
+      <p class="mb-1">
+        <%= comment.comment %>
+      </p>
+
+      <!-- Comment meta -->
+      <small class="text-muted d-block">
+        @
+        <strong>
+          <%= comment.author ? comment.author.schoolName : "Unknown School" %>
+        </strong>
+        ·
+        <%= new Date(comment.createdAt).toLocaleString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }) %>
+      </small>
+
+      <!-- Delete button (ONLY comment author can see) -->
+      <% if (currUser && comment.author && currUser._id.equals(comment.author._id)) { %>
+        <form
+          action="/requirements/<%= requirement._id %>/comments/<%= comment._id %>?_method=DELETE"
+          method="POST"
+          class="mt-2">
+          <button class="btn btn-utthan btn-sm">
+            Delete
+          </button>
+        </form>
+      <% } %>
+
+    </div>
+  <% } %>
+</div>
+<hr>
+    <h4 class="fw-bold mb-3">location</h4>
+    <div id="map" class="mb-4"></div>
+
+</div>
+
+      <!-- ================= END COMMENTS ================= -->
+
+    </div>
+  </div>
+</div>
+<script src="/mapBox.js">
+</script>

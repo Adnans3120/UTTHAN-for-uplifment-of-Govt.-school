@@ -1,0 +1,119 @@
+<% layout('layouts/boilerplate') %>
+
+<!-- Add Requirement Form -->
+<div class="container my-5">
+  <div class="card requirement-card shadow">
+    <div class="card-body p-4">
+      <h3 class="fw-bold text-center mb-4">Add School Requirement</h3>
+
+      <!-- IMPORTANT: removed multipart/form-data -->
+      <form
+        action="/requirements/new"
+        method="POST"
+        class="needs-validation"
+        novalidate
+      >
+
+        <!-- Requirement Title -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Requirement Title</label>
+          <input
+            type="text"
+            name="requirement[title]"
+            class="form-control"
+            placeholder="e.g. Mathematics Textbooks for Grade 8"
+            required
+          >
+          <div class="invalid-feedback">
+            Please enter your requirement.
+          </div>
+        </div>
+
+        <!-- Requirement Category -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Category</label>
+          <select name="requirement[category]" class="form-select" required>
+            <option value="">Select category</option>
+            <option value="books">Books & Study Materials</option>
+            <option value="furniture">Furniture</option>
+            <option value="laboratory_equipment">Laboratory Equipment</option>
+            <option value="sports_equipment">Sports Equipment</option>
+            <option value="technology">Technology / Computers</option>
+            <option value="teaching_support">Teaching Support</option>
+            <option value="other">Other</option>
+          </select>
+
+          <div class="invalid-feedback">
+            Please select a category.
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Quantity Required</label>
+          <input
+            type="number"
+            name="requirement[quantity]"
+            class="form-control"
+            min="1"
+            required
+          >
+          <div class="invalid-feedback">
+            Quantity must be at least 1.
+          </div>
+        </div>
+
+        <!-- Urgency -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Urgency Level</label>
+          <select
+            name="requirement[status]"
+            class="form-select"
+            required
+          >
+            <option value="">Select urgency</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="immediate">Immediate</option>
+            <option value="pending">Pending</option>
+          </select>
+          <div class="invalid-feedback">
+            Please select urgency.
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Detailed Description</label>
+          <textarea
+            name="requirement[description]"
+            class="form-control"
+            rows="4"
+            required
+          ></textarea>
+          <div class="invalid-feedback">
+            Please enter a description.
+          </div>
+        </div>
+
+        <!-- Expected Date -->
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Required By</label>
+          <input
+            type="date"
+            name="requirement[expectedDate]"
+            class="form-control"
+          >
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-utthan btn-lg">
+            Submit Requirement
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

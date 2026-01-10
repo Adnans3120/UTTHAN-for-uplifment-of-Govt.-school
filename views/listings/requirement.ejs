@@ -1,0 +1,58 @@
+<% layout('/layouts/boilerplate') %>
+<div class="container my-4">
+  <h2 class="fw-bold mb-4 text-center">School Requirements</h2>
+
+  <% if (requirements.length === 0) { %>
+    <div class="alert alert-info text-center">
+      No requirements have been posted yet.
+    </div>
+  <% } %>
+
+  <% requirements.forEach(req => { %>
+    <a  class="text-decoration-none text-dark" href="requirements/<%=req.id%>"> 
+    <div class="card shadow-sm mb-4 w-100">
+      <div class="card-body">
+
+        <!-- Title & Status -->
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h4 class="fw-bold mb-0"><%= req.title %></h4>
+
+          <span class="badge 
+            <%= req.status === 'immediate' ? 'bg-danger' :
+                req.status === 'medium' ? 'bg-warning text-dark' :
+                req.status === 'low' ? 'bg-secondary' :
+                'bg-info' %>">
+            <%= req.status.toUpperCase() %>
+          </span>
+        </div>
+
+        <!-- Description -->
+        <p class="text-muted mt-2">
+          <%= req.description %>
+        </p>
+
+        <!-- Info Row -->
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <strong>Category:</strong>
+            <span class="text-capitalize"><%= req.category.replace('_', ' ') %></span>
+          </div>
+
+          <div class="col-md-4">
+            <strong>Expected By:</strong>
+            <%= req.expectedDate 
+              ? new Date(req.expectedDate).toDateString() 
+              : 'Not specified' %>
+          </div>
+
+          <div class="col-md-4">
+            <strong>Posted On:</strong>
+            <%= new Date(req.createdAt).toDateString() %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    </a>
+  <% }) %>
+</div>

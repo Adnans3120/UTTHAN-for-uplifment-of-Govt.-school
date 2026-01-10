@@ -1,0 +1,49 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="container">
+  <div class="card login-card shadow">
+    <div class="card-body p-4">
+      <h3 class="text-center fw-bold mb-4">Principal Login</h3>
+
+      <!-- ✅ MUST BE POST -->
+      <form action="/login" method="POST">
+
+        <div class="mb-3">
+          <label class="form-label">School Email</label>
+          <!-- ✅ name MUST be schoolEmail -->
+          <input
+            type="email"
+            name="schoolEmail"
+            class="form-control"
+            placeholder="principal@school.edu"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <!-- ✅ name MUST be password -->
+          <input
+            type="password"
+            name="password"
+            class="form-control"
+            placeholder="Enter password"
+            required
+          >
+        </div>
+
+        <div class="d-grid mb-3">
+          <button type="submit" class="btn btn-utthan col ">
+            Login
+          </button>
+        </div>
+
+        <p class="text-center mb-0">
+          New School?
+        <a class=" route text-decoration-none text-dark" href="/signup">Register </a> Here
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>
