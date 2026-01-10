@@ -5,7 +5,8 @@ if(process.env.NODE_ENV != "production"){
 
 const express = require('express');
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
+
 
 const mongoose = require('mongoose');
 const path = require("path");
@@ -128,7 +129,7 @@ app.use("/" , schoolRoutes);
    BASIC ROUTES
 ======================= */
 
-app.get('/index', (req, res) => {
+app.get('/', (req, res) => {
   res.render('listings/main');
 });
 
