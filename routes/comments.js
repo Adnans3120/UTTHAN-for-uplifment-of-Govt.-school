@@ -5,7 +5,7 @@ const Comment = require("../models/comments");
 const wrapAsync = require("../utils/wrapAsync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const {commentJoiSchema} = require('../schema.js');
-const {isloggedIn, isCommentOwner} =require ('../middleware.js');
+const {isloggedIn, isCommentOwner} =require ('../authMiddleware.js');
 /* =======================
    JOI VALIDATION
 ======================= */

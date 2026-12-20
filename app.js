@@ -1,11 +1,11 @@
 if(process.env.NODE_ENV != "production"){
     require("dotenv").config();
 }
-
-
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const express = require('express');
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 8080;
 
 
 const mongoose = require('mongoose');
@@ -129,9 +129,6 @@ app.use("/" , schoolRoutes);
    BASIC ROUTES
 ======================= */
 
-app.get("/student/videos", (req, res) => {
-  res.render("student/videos");
-});
 
 /* =======================
    ERROR HANDLING
@@ -151,5 +148,5 @@ app.use((err, req, res, next) => {
    SERVER
 ======================= */
 app.listen(port, () => {
-  console.log(`App listening at ${port}`);
+    console.log(`App listening at http://localhost:${port}`);
 });
