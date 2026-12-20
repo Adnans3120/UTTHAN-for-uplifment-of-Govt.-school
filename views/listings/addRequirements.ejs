@@ -72,11 +72,14 @@
             required
           >
             <option value="">Select urgency</option>
-            <option value="low">Low</option>
+            <option value="immediate">Immediate (Top Priority)</option>
             <option value="medium">Medium</option>
-            <option value="immediate">Immediate</option>
+            <option value="low">Low</option>
             <option value="pending">Pending</option>
           </select>
+          <div class="form-text">
+            Requirements marked <strong>Immediate</strong> appear at the top of the list, followed by Medium, Low, and Pending.
+          </div>
           <div class="invalid-feedback">
             Please select urgency.
           </div>

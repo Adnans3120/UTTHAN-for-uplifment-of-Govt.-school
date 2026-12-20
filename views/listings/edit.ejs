@@ -85,22 +85,17 @@
           >
         </div>
 
-        <!-- Status -->
+        <!-- Urgency Level -->
         <div class="mb-3">
-          <label class="form-label fw-semibold">Status</label>
+          <label class="form-label fw-semibold">Urgency Level</label>
           <select
             name="requirement[status]"
             class="form-select"
             required
           >
-            <option value="pending"
-              <%= requirement.status === 'pending' ? 'selected' : '' %>>
-              Pending
-            </option>
-
             <option value="immediate"
               <%= requirement.status === 'immediate' ? 'selected' : '' %>>
-              Immediate
+              Immediate (Top Priority)
             </option>
 
             <option value="medium"
@@ -112,7 +107,15 @@
               <%= requirement.status === 'low' ? 'selected' : '' %>>
               Low
             </option>
+
+            <option value="pending"
+              <%= requirement.status === 'pending' ? 'selected' : '' %>>
+              Pending
+            </option>
           </select>
+          <div class="form-text">
+            Requirements marked <strong>Immediate</strong> appear at the top of the list, followed by Medium, Low, and Pending.
+          </div>
         </div>
 
         <!-- Description -->

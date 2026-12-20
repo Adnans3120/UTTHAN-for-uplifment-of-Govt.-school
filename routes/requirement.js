@@ -60,12 +60,42 @@ router.post(
   })
 );
 
-// show all requirements
+// show all requirements (prioritized by urgency level)
 router.get(
   '/',
   wrapAsync(async (req, res) => {
-    const requirements = await Requirement.find();
-    res.render('listings/requirement', { requirements });
+    const requestedStatus = typeof req.query.status === 'string'
+      ? req.query.status.toLowerCase().trim()
+      : 'all';
+    const activeStatus = Requirement.URGENCY_ORDER.includes(requestedStatus)
+      ? requestedStatus
+      : 'all';
+
+    const allRequirements = await Requirement.find();
+    const statusCounts = Requirement.URGENCY_ORDER.reduce((acc, level) => {
+      acc[level] = 0;
+      return acc;
+    }, { all: allRequirements.length });
+
+    for (const item of allRequirements) {
+      if (Object.prototype.hasOwnProperty.call(statusCounts, item.status)) {
+        statusCounts[item.status] += 1;
+      }
+    }
+
+    const filtered = activeStatus === 'all'
+      ? allRequirements
+      : allRequirements.filter(item => item.status === activeStatus);
+
+    const requirements = Requirement.sortByUrgency(filtered);
+
+    res.render('listings/requirement', {
+      requirements,
+      activeStatus,
+      statusCounts,
+      urgencyOrder: Requirement.URGENCY_ORDER,
+      urgencyMeta: Requirement.URGENCY_META,
+    });
   })
 );
 
@@ -94,14 +124,17 @@ router.get(
         .populate("owner");
     if(!requirement){
         req.flash("error","This requirement is no longer active.");
-        res.redirect('/requirements');
+        return res.redirect('/requirements');
     }
     if (requirement.status === "fulfilled") {
         req.flash("success", "this requirement has been fulfilled");
-        res.redirect('/requirements');
+        return res.redirect('/requirements');
     }
     
-    res.render('listings/req', { requirement });
+    res.render('listings/req', {
+      requirement,
+      urgencyMeta: Requirement.URGENCY_META,
+    });
   })
 );
 

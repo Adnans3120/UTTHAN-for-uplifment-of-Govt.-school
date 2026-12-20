@@ -1,27 +1,62 @@
 <% layout('/layouts/boilerplate') %>
 <div class="container my-4">
-  <h2 class="fw-bold mb-4 text-center">School Requirements</h2>
+  <div class="text-center mb-3">
+    <h2 class="fw-bold mb-1">School Requirements</h2>
+    <p class="text-muted small mb-0">
+      Ordered by urgency level (Immediate requirements appear at the top)
+    </p>
+  </div>
+
+  <!-- Urgency Filter Bar -->
+  <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+    <a
+      href="/requirements"
+      class="btn btn-sm <%= activeStatus === 'all' ? 'btn-utthan' : 'btn-outline-secondary' %>"
+    >
+      All (<%= statusCounts.all %>)
+    </a>
+    <% urgencyOrder.forEach(level => { 
+         const meta = urgencyMeta[level];
+         const isActive = activeStatus === level;
+    %>
+      <a
+        href="/requirements?status=<%= level %>"
+        class="btn btn-sm <%= isActive ? meta.buttonClass : meta.outlineButtonClass %>"
+      >
+        <%= meta.label %> (<%= statusCounts[level] || 0 %>)
+      </a>
+    <% }) %>
+  </div>
 
   <% if (requirements.length === 0) { %>
     <div class="alert alert-info text-center">
-      No requirements have been posted yet.
+      <%= activeStatus === 'all'
+        ? 'No requirements have been posted yet.'
+        : `No ${urgencyMeta[activeStatus]?.label || activeStatus} requirements found.` %>
     </div>
   <% } %>
 
-  <% requirements.forEach(req => { %>
-    <a  class="text-decoration-none text-dark" href="requirements/<%=req.id%>"> 
-    <div class="card shadow-sm mb-4 w-100">
+  <% requirements.forEach(req => { 
+       const meta = urgencyMeta[req.status] || {
+         label: req.status,
+         badgeClass: 'bg-secondary',
+         cardClass: '',
+       };
+  %>
+    <a class="text-decoration-none text-dark" href="/requirements/<%=req.id%>"> 
+    <div class="card shadow-sm mb-4 w-100 <%= meta.cardClass %>">
       <div class="card-body">
 
-        <!-- Title & Status -->
+        <!-- Title & Urgency Level -->
         <div class="d-flex justify-content-between align-items-start mb-2">
           <h4 class="fw-bold mb-0"><%= req.title %></h4>
 
-          <span class="badge 
-            <%= req.status === 'immediate' ? 'bg-danger' :
-                req.status === 'medium' ? 'bg-warning text-dark' :
-                req.status === 'low' ? 'bg-secondary' :
-                'bg-info' %>">
+          <span class="badge <%= meta.badgeClass %>">
+            <% if (req.status === 'immediate') { %>
+              <svg class="flame-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C12 2 6.5 7.5 6.5 13.5C6.5 17.1 9 20 12 20C15 20 17.5 17.1 17.5 13.5C17.5 11.2 16.5 9.1 15.2 7.6C15.2 9.4 14.1 10.8 12.8 11.2C13.6 9.3 13.5 5.4 12 2Z"/>
+              </svg>
+            <% } %>
             <%= req.status.toUpperCase() %>
           </span>
         </div>
